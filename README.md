@@ -1,3 +1,5 @@
+> **Restored 2026-12-16 and consolidated.** The maintained copy of this repository now lives in [szl-holdings/lutar-lean → `kernel-app/`](https://github.com/szl-holdings/lutar-lean/tree/main/kernel-app) (consolidation PR: https://github.com/szl-holdings/lutar-lean/pull/430). This repository is kept, public, as the historical record; make new changes in lutar-lean.
+
 <!-- szl-investor-header -->
 <div align="center">
 
