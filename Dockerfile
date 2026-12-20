@@ -1,6 +1,6 @@
 # SZLHOLDINGS/lean-kernel — live Lean/Lake verification kernel
 # Ubuntu 26.04 (OCI-index digest pinned) + elan + Lean v4.13.0 + Mathlib v4.13.0 + nginx + FastAPI
-FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+FROM ubuntu:26.04@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/root/.elan/bin:${PATH}"
