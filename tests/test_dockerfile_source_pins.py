@@ -22,7 +22,7 @@ WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "kernel-build-verify.yml"
 
 EXPECTED_UBUNTU_TAG = "26.04"
 EXPECTED_UBUNTU_DIGEST = (
-    "sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b"
+    "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
 )
 EXPECTED_LUTAR_COMMIT = "034ef1cab37c77efec57775e97e99f196def37c8"
 
@@ -347,6 +347,12 @@ class DockerfileSourcePinTests(unittest.TestCase):
 
     def test_repository_files_satisfy_pin_contract(self) -> None:
         self.assertEqual([], pin_contract_errors(self.dockerfile, self.workflow))
+
+    def test_rejects_an_unreviewed_digest_of_valid_length(self) -> None:
+        other = "sha256:" + "a" * 64
+        unsafe = self.dockerfile.replace(EXPECTED_UBUNTU_DIGEST, other, 1)
+        self.assertNotEqual(self.dockerfile, unsafe)
+        self.assert_rejected(unsafe, "differs from the independently verified OCI index")
 
     def test_rejects_tag_only_from(self) -> None:
         unsafe = self.dockerfile.replace(
